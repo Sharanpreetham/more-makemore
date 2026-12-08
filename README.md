@@ -1,12 +1,12 @@
 # Beyond the Bigram
 
-![Beyond the Bigram — Give the next character a little context.](docs/banner.svg)
+![Three-character context dot e m predicts the next character m](docs/cover.png)
 
 Character-level MLP experiments with learned embeddings, a three-character context, custom layers and batch normalization. The notebook exposes both activations and gradients.
 
-**[Explore the visual demo](docs/index.html)** · **[Read the notebook](MoreMakeMore.ipynb)** · **[See the project collection](https://github.com/Sharanpreetham/SharanPreetham)**
+**[Get the browser explorer](docs/index.html)** · **[Read the notebook](MoreMakeMore.ipynb)** · **[See the project collection](https://github.com/Sharanpreetham/SharanPreetham)**
 
-The browser explorer runs locally: download this repository, then open `docs/index.html`. GitHub displays HTML source rather than executing it. The explorer is an educational companion; its toy examples are labelled separately from notebook results.
+To run the browser explorer, download this repository and open `docs/index.html`. It uses small examples you can change and replay.
 
 ## What is implemented
 
@@ -32,9 +32,12 @@ The 2D plot is from a separate visualization model, not a projection of the prim
 
 ![Character embeddings from the separate 2D experiment](embeddings_plot.png)
 
-## A useful question to explore
+<details>
+<summary>Put two characters in front of the same letter</summary>
 
-**What changes when the model sees three characters instead of one?** The source and visual explorer show the mechanics behind the answer.
+Step through the three-character training windows. The same last character can give different inputs when the earlier context changes.
+
+</details>
 
 ## Learning context
 
