@@ -1,40 +1,41 @@
-# Character-Level Language Model (MLP)
+# Beyond the Bigram
 
-This project implements a character-level language model based on the architecture proposed by **Bengio et al. (2003)**. 
+![Beyond the Bigram — Give the next character a little context.](docs/banner.svg)
 
-Unlike simple bigram models that only look at one previous character, this model uses a **Multi-Layer Perceptron (MLP)** with a context window to predict the next character in a sequence.
+Character-level MLP experiments with learned embeddings, a three-character context, custom layers and batch normalization. The notebook exposes both activations and gradients.
 
-## 🧠 Key Concepts
+**[Explore the visual demo](docs/index.html)** · **[Read the notebook](MoreMakeMore.ipynb)** · **[See the project collection](https://github.com/Sharanpreetham/SharanPreetham)**
 
-### 1. Context Window
-The model looks at a fixed number of previous characters (e.g., 3) to make its prediction. This allows it to understand patterns like "qu" (where 'u' usually follows 'q') or common name endings.
+The browser explorer runs locally: download this repository, then open `docs/index.html`. GitHub displays HTML source rather than executing it. The explorer is an educational companion; its toy examples are labelled separately from notebook results.
 
-### 2. Learned Embeddings
-Each character is mapped to a vector in a continuous space. During training, the model learns to group similar characters together automatically.
+## What is implemented
 
-## 📊 Visualization: Character Embeddings
+The main runnable path uses 10-dimensional embeddings and a deep stack of 100-unit hidden layers. An independent 2D embedding experiment produces the plot below. Earlier scratch experiments are preserved as non-executing notes.
 
-One of the most powerful features of this model is its ability to learn relationships between characters. 
+## Run it
 
-The plot below shows the learned 2D embeddings of the characters. Notice how **vowels** (a, e, i, o, u) and other similar characters naturally cluster together, while special characters like the start/end token (.) behave differently.
+Use Python 3.12 in a virtual environment. From this repository's root:
 
-![Character Embeddings 2D Projection](./embeddings_plot.png)
+```shell
+python -m pip install -r requirements.txt
+python prepare_data.py
+python -m jupyterlab MoreMakeMore.ipynb
+```
 
-*(Generated using a specialized 2D embedding model for visualization purposes)*
+The dataset is downloaded only by the explicit setup command. It is not bundled in this repository.
 
-## 📉 Performance
+## Evidence and limits
 
-| Model | Validation Loss | Notes |
-|-------|-----------------|-------|
-| Bigram (Statistical) | ~2.48 | Random outputs, no context. |
-| **MLP (This Model)** | **~2.20** | **Significant improvement.** Names are more coherent. |
+No verified held-out score is advertised. The previous loss comparison was removed because its evaluation cell used the full-data tensors instead of the selected split. The repaired cell uses the requested split and freezes BatchNorm statistics.
 
-## 🛠️ Tech Stack
-* **Python**
-* **PyTorch** (for building the neural network)
-* **Matplotlib** (for visualizing the embeddings)
+The 2D plot is from a separate visualization model, not a projection of the primary model. Training is configured for 200,001 updates; lower `max_steps` for a smoke run, without treating that result as a benchmark.
 
-## 🚀 How to Run
-1. Ensure you have `torch` and `matplotlib` installed.
-2. Run the `MoreMakeMore.ipynb` notebook to train the full model.
-3. The model trains on `names.txt` (a dataset of 32k names).
+![Character embeddings from the separate 2D experiment](embeddings_plot.png)
+
+## A useful question to explore
+
+**What changes when the model sees three characters instead of one?** The source and visual explorer show the mechanics behind the answer.
+
+## Learning context
+
+This is a learning implementation in the progression covered by Andrej Karpathy's [makemore](https://github.com/karpathy/makemore) and [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html). The repository demonstrates implementation practice and investigation; it is not presented as a novel architecture. External datasets and dependencies retain their own terms.
