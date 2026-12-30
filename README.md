@@ -1,5 +1,7 @@
 # Beyond the Bigram
 
+> **Moved.** This project now lives in [zero-to-hero/2-mlp](https://github.com/Sharanpreetham/zero-to-hero/tree/main/2-mlp). This copy is archived and kept for its history.
+
 ![Three-character context dot e m predicts the next character m](docs/cover.png)
 
 Character-level MLP experiments with learned embeddings, a three-character context, custom layers and batch normalization. The notebook exposes both activations and gradients.
